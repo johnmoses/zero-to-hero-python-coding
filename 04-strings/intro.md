@@ -11,3 +11,6 @@ Dates are special type of text string formatted to handle calendar components. A
 A RegEx, or Regular Expression, is a sequence of characters that forms a search pattern.
 
 RegEx can be used to check if a string contains the specified search pattern.
+
+## Text and bytes
+How characters become numbers and bytes (Unicode, UTF-8, `str` vs `bytes`): [text_encoding.md](./text_encoding.md), with `text_encoding.py`.

@@ -11,7 +11,7 @@ Software is a set of instructions for the computer to perform a task. Here is a 
 We can also enter code and run them in python shell without creating any files.
 
 ```py
->>> print("Hello!');
+>>> print("Hello!")
 # Hello!
 ```
 
@@ -27,22 +27,24 @@ print("    *    ")
 Running a simple Program
 
 ```py
-print('Hello World!)
+print('Hello World!')
 ```
 
 ## What is python
+Python is a general-purpose programming language created by Guido van Rossum and first released in 1991. It is known for readable code that looks close to plain English. Python is **interpreted** (see [how_python_runs.md](./how_python_runs.md)), **dynamically typed** (a name can refer to any kind of value, see [memory.md](./memory.md)) and comes with a large standard library.
 
 ## Where do we need python in computing
+- Web back ends and APIs (sections 25-28)
+- Data analysis and visualisation (NumPy, pandas)
+- Machine learning and AI
+- Automation and scripting: renaming files, processing reports, testing
+- Scientific computing and teaching
+Python is usually not the first choice for operating systems, device drivers or high-performance games. That is where C and C++ are used, and why this course compares the two.
 
 ## Who is using python
+Companies such as Google, Netflix, Instagram and Dropbox use it in production, as do research labs, banks and universities. Many of the tools you will meet in this course (Django, Flask, FastAPI, pandas) are Python projects used by thousands of teams.
 
 ## Python keywords
-
-and asassert break class continue def
-del from None elif global nonlocal else
-if not except import or False in pass finally
-is raise forlambda return try True while with
-yield
 
 False               class               from                or
 None                continue            global              pass
@@ -65,8 +67,21 @@ How do you get this from the command line?
 ```
 
 ## Comments
+Comments are notes for humans. Python ignores them. See `comments.py`.
+```py
+# A single-line comment
+x = 5  # a comment after code
+```
+Explain *why* the code does something, not *what* it does when that is obvious.
 
 ## Capturing user input
+`input()` shows a prompt, waits for the user to press Enter, and returns what was typed **as a string**.
+```py
+name = input('Your name: ')
+age = int(input('Your age: '))    # convert text to a number
+print(f'{name} will be {age + 1} next year')
+```
+If the user types text that is not a number, `int()` raises `ValueError` (see [12-exceptions](../12-exceptions/)).
 
 ## Conceptual Hierarchy
 
@@ -76,13 +91,12 @@ How do you get this from the command line?
 4. Expressions create and process objects.
 
 ## Virtual environment
-
-Virtual environment can help us to create an isolated or separate environment. This will help us to avoid conflicts in dependencies across projects. Setting up virtual environments depend on the operating system. Mac/Linux for example can be setup with
-
+A virtual environment is an isolated folder with its own Python and packages, so projects do not conflict. It is built into Python:
 ```sh
-pip3 install virtualenv
+python3 -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
 ```
-
+Full setup guide: [environment.md](./environment.md). Check yours with `python env_info.py`.
 ## Environment management
 
 Manage dependencies using `pip` and lock them for reproducibility:
@@ -94,6 +108,10 @@ pip install -r requirements.txt
 ```
 
 Use `pyenv` to manage multiple Python versions on the same machine.
+
+When something breaks, see [debugging.md](./debugging.md).
+
+How your code runs: [how_python_runs.md](./how_python_runs.md) (bytecode, `bytecode_demo.py`). How data is stored: [memory.md](./memory.md).
 
 ## Problem solving with code
 
